@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>Pending Project</h1>
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Project Name</th>
+    <th>Status Type</th>
+    <th>Deadline</th>
+  </tr>
+  
+  {% for m in pending_data %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{m.project_name}}</td>
+    <td>{{m.status_type}}</td>
+    <td>{{m.deadline}}</td>
+  </tr>
+    
+  {% endfor %}
+    
+  
+</table>
+
+<h1>Ongoing Project</h1>
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Project Name</th>
+    <th>Status Type</th>
+    <th>Deadline</th>
+  </tr>
+  
+  {% for m in ongoing_data %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{m.project_name}}</td>
+    <td>{{m.status_type}}</td>
+    <td>{{m.deadline}}</td>
+  </tr>
+    
+  {% endfor %}
+    
+  
+</table>
+
+<h1>Completed Project</h1>
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Project Name</th>
+    <th>Status Type</th>
+    <th>Deadline</th>
+  </tr>
+  
+  {% for m in completed_data %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{m.project_name}}</td>
+    <td>{{m.status_type}}</td>
+    <td>{{m.deadline}}</td>
+  </tr>
+    
+  {% endfor %}
+    
+  
+</table>
+
+<h1>All Project</h1>
+<form action="" method="GET">
+<label for="status_type">Status Type</label>
+  <select id="status_type" name="status_type">
+    <option value="">--Select--</option>
+    <option value="pending" {% if request.GET.status_type == 'pending' %}selected{% endif %}>Pending</option>
+    <option value="ongoing" {% if request.GET.status_type == 'ongoing' %}selected{% endif %}>Ongoing</option>
+    <option value="completed" {% if request.GET.status_type == 'completed' %}selected{% endif %}>Completed</option>
+
+  </select>
+  <button type="submit">Filter</button>
+  <a href="{% url 'projectlistpage' %}">Clear</a>
+  </form>
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Project Name</th>
+    <th>Status Type</th>
+    <th>Deadline</th>
+  </tr>
+  
+  {% for m in status_data %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{m.project_name}}</td>
+    <td>{{m.status_type}}</td>
+    <td>{{m.deadline}}</td>
+  </tr>
+    
+  {% endfor %}
+    
+  
+</table>
+
+
+</body>
+</html>
+
+
